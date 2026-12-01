@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Hub</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .header h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      color: #94a3b8;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .folder-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 22px;
+      padding: 32px 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .folder-card:hover {
+      transform: translateY(-8px);
+      background: rgba(30, 41, 59, 0.9);
+    }
+
+    /* Individual Folder Glow Colors */
+    .card-pw:hover {
+      border-color: #6366f1;
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.3);
+    }
+    .card-nt:hover {
+      border-color: #10b981;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.3);
+    }
+    .card-ncert:hover {
+      border-color: #f59e0b;
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.3);
+    }
+
+    .folder-icon {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .folder-card:hover .folder-icon {
+      transform: scale(1.1);
+    }
+
+    .folder-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .folder-subtitle {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+
+    .open-badge {
+      margin-top: 18px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .card-pw:hover .open-badge { background: #6366f1; color: #fff; }
+    .card-nt:hover .open-badge { background: #10b981; color: #fff; }
+    .card-ncert:hover .open-badge { background: #f59e0b; color: #000; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Study Hub</h1>
+    <p>Apna study folder choose karein</p>
+  </div>
+
+  <div class="folder-grid">
+
+    <!-- 1. PW Folder (Link Ready) -->
+    <a href="https://pw.studyparcham.in/#study-view" class="folder-card card-pw">
+      <svg class="folder-icon" viewBox="0 0 24 24" fill="#6366f1">
+        <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+      </svg>
+      <div class="folder-title">PW</div>
+      <div class="folder-subtitle">Physics Wallah</div>
+      <div class="open-badge">Open Folder →</div>
+    </a>
+
+    <!-- 2. NT Folder (Apna link # ki jagah dalein) -->
+    <a href="#" class="folder-card card-nt">
+      <svg class="folder-icon" viewBox="0 0 24 24" fill="#10b981">
+        <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+      </svg>
+      <div class="folder-title">NT</div>
+      <div class="folder-subtitle">Next Toppers</div>
+      <div class="open-badge">Open Folder →</div>
+    </a>
+
+    <!-- 3. NCERT Folder (Apna link # ki jagah dalein) -->
+    <a href="#" class="folder-card card-ncert">
+      <svg class="folder-icon" viewBox="0 0 24 24" fill="#f59e0b">
+        <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+      </svg>
+      <div class="folder-title">NCERT</div>
+      <div class="folder-subtitle">Books & Notes</div>
+      <div class="open-badge">Open Folder →</div>
+    </a>
+
+  </div>
+
+</body>
+</html>
