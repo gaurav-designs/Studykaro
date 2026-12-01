@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ee">
+<title>STUDY KARO</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#f7f5ee;
+ --green:#174c3b;
+ --gold:#c69b50;
+ --text:#1b3029;
+ --muted:#718078;
+ --white:#ffffff;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Segoe UI',Arial,sans-serif;
+ overflow-x:hidden;
+ min-height:100vh;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ width:300px;height:300px;
+ background:#c4dfc9;
+ filter:blur(100px);
+ opacity:.45;
+ top:-100px;right:-100px;
+ pointer-events:none;
+ z-index:-1;
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ width:280px;height:280px;
+ background:#eadbbd;
+ filter:blur(110px);
+ opacity:.4;
+ bottom:-100px;left:-100px;
+ pointer-events:none;
+ z-index:-1;
+}
+
+/* HEADER */
+
+header{
+ height:75px;
+ padding:0 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#fffdf8ed;
+ border-bottom:1px solid #e9e4d8;
+ position:sticky;
+ top:0;
+ z-index:20;
+ backdrop-filter:blur(15px);
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+
+.brand-icon{
+ width:44px;height:44px;
+ border-radius:14px;
+ background:var(--green);
+ color:#fff;
+ display:grid;
+ place-items:center;
+ font-size:23px;
+ box-shadow:0 5px 15px #174c3b35;
+}
+
+.brand h1{
+ font-size:20px;
+ letter-spacing:1px;
+ color:var(--green);
+}
+
+.brand h1 span{color:var(--gold)}
+
+.header-tag{
+ color:var(--green);
+ background:#e8f0e8;
+ padding:8px 11px;
+ border-radius:20px;
+ font-size:10px;
+ font-weight:bold;
+}
+
+/* PAGE */
+
+.page{display:none;animation:pageIn .5s ease}
+.page.active{display:block}
+
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.container{
+ width:100%;
+ max-width:620px;
+ padding:25px 17px 50px;
+ margin:auto;
+}
+
+/* HERO */
+
+.hero{
+ padding:31px 24px;
+ border-radius:24px;
+ background:linear-gradient(130deg,#174c3b,#28654b);
+ color:white;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 12px 30px #174c3b25;
+}
+
+.hero:after{
+ content:"✦";
+ position:absolute;
+ font-size:150px;
+ right:12px;
+ top:-35px;
+ color:#ffffff12;
+}
+
+.hero-label{
+ color:#e6c88b;
+ font-size:11px;
+ letter-spacing:2px;
+ font-weight:bold;
+}
+
+.hero h2{
+ font-size:30px;
+ line-height:1.3;
+ margin:15px 0 10px;
+}
+
+.hero h2 span{color:#e8c780}
+
+.hero p{
+ font-size:13px;
+ color:#e2eee5;
+ line-height:1.8;
+ max-width:370px;
+}
+
+.hero-bottom{
+ margin-top:22px;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ color:#e9d5a8;
+ font-size:11px;
+}
+
+/* SECTION */
+
+.section-head{
+ margin:31px 2px 17px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.section-head h3{
+ font-size:19px;
+ color:var(--green);
+}
+
+.section-head span{
+ font-size:10px;
+ color:var(--muted);
+ letter-spacing:1px;
+}
+
+/* APP CARDS */
+
+.app-list{
+ display:flex;
+ flex-direction:column;
+ gap:19px;
+}
+
+.app-card{
+ width:100%;
+ background:#fffefa;
+ border:1px solid #e8e2d5;
+ border-radius:22px;
+ padding:23px 19px;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+ cursor:pointer;
+ box-shadow:0 6px 20px #47391b0b;
+ transition:.35s;
+}
+
+.app-card:hover{
+ transform:translateY(-5px);
+ border-color:#b5c9ad;
+ box-shadow:0 13px 30px #174c3b15;
+}
+
+.app-card:before{
+ content:"";
+ position:absolute;
+ top:0;left:0;
+ width:100%;height:4px;
+ background:linear-gradient(90deg,#174c3b,#c69b50);
+}
+
+.reveal{
+ opacity:0;
+ transform:translateY(45px);
+ transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+.app-logo{
+ width:94px;
+ height:94px;
+ margin:0 auto;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:29px;
+ font-weight:900;
+ border:5px solid #fff;
+ box-shadow:0 5px 18px #00000015;
+ animation:logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-5px)}
+}
+
+.app-logo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ border-radius:50%;
+}
+
+.pw-logo{background:white;color:#111}
+.ka-logo{background:#e0f1df;color:#248347}
+.ua-logo{background:#e6e8ff;color:#5557ba}
+.ve-logo{background:#e0f1fa;color:#1679ae}
+.mb-logo{background:#fff0df;color:#c36a30}
+.dk-logo{background:#ddf2f1;color:#147b79}
+.nc-logo{background:#eee4f8;color:#7d45a1}
+
+.app-name{
+ font-size:19px;
+ margin-top:15px;
+ color:#214735;
+ font-weight:750;
+}
+
+.app-subtitle{
+ color:#89928a;
+ font-size:12px;
+ margin-top:6px;
+}
+
+.app-description{
+ color:#69776e;
+ font-size:12px;
+ line-height:1.8;
+ margin:15px auto 13px;
+ max-width:390px;
+}
+
+.features{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:7px;
+ margin-bottom:17px;
+}
+
+.feature{
+ padding:7px 10px;
+ background:#f1f4ed;
+ color:#46614e;
+ border-radius:20px;
+ font-size:10px;
+}
+
+.app-open{
+ border:0;
+ border-radius:11px;
+ padding:11px 20px;
+ background:var(--green);
+ color:white;
+ font-weight:bold;
+ font-size:12px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.app-open:hover{
+ background:#286b4c;
+ transform:scale(1.04);
+}
+
+/* FOOTER */
+
+footer{
+ border-top:1px solid #e5dfd1;
+ text-align:center;
+ padding:25px 10px;
+}
+
+footer p{
+ color:#829087;
+ font-size:11px;
+ line-height:1.9;
+}
+
+footer strong{color:var(--green)}
+
+/* PW PAGE */
+
+.back-btn{
+ padding:11px 15px;
+ border-radius:11px;
+ border:1px solid #dce3d9;
+ background:#fff;
+ color:#174c3b;
+ font-weight:bold;
+ cursor:pointer;
+ margin-bottom:20px;
+}
+
+.pw-hero{
+ background:linear-gradient(140deg,#174c3b,#326a4e);
+ color:white;
+ border-radius:23px;
+ padding:32px 18px;
+ text-align:center;
+}
+
+.pw-big-logo{
+ height:135px;
+ width:135px;
+ border-radius:50%;
+ object-fit:cover;
+ background:white;
+ border:5px solid white;
+ box-shadow:0 0 30px #ffffff45;
+ animation:logoFloat 4s infinite;
+}
+
+.pw-hero h2{
+ font-size:25px;
+ margin-top:17px;
+}
+
+.pw-hero p{
+ color:#dbe9dc;
+ font-size:12px;
+ margin-top:8px;
+}
+
+.project-heading{
+ margin:30px 0 16px;
+}
+
+.project-heading h3{
+ font-size:20px;
+ color:var(--green);
+}
+
+.project-heading p{
+ color:var(--muted);
+ font-size:12px;
+ margin-top:7px;
+}
+
+.project-card{
+ padding:21px;
+ background:#fffefa;
+ border:1px solid #e6decc;
+ border-radius:19px;
+ cursor:pointer;
+ transition:.3s;
+ box-shadow:0 7px 20px #00000009;
+}
+
+.project-card:hover{
+ transform:translateY(-5px);
+ border-color:#c69b50;
+ box-shadow:0 12px 25px #174c3b17;
+}
+
+.project-row{
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+
+.folder-icon{
+ height:60px;width:60px;
+ background:#f5ecd8;
+ border-radius:16px;
+ display:grid;
+ place-items:center;
+ font-size:32px;
+}
+
+.project-info{flex:1}
+
+.project-info small{
+ color:#b38b43;
+ font-weight:bold;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.project-info h3{
+ color:#174c3b;
+ font-size:18px;
+ margin:7px 0;
+}
+
+.project-info p{
+ color:#829087;
+ font-size:11px;
+}
+
+.project-bottom{
+ border-top:1px solid #eee9dd;
+ margin-top:19px;
+ padding-top:14px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.project-bottom span{
+ color:#77857a;
+ font-size:11px;
+}
+
+.project-bottom button{
+ border:0;
+ background:var(--green);
+ color:white;
+ padding:10px 15px;
+ border-radius:10px;
+ font-weight:bold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:380px){
+ .hero h2{font-size:26px}
+ .app-card{padding:21px 13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">
+  <div class="brand-icon">📚</div>
+  <h1>STUDY <span>KARO</span></h1>
+ </div>
+ <div class="header-tag">✦ LEARNING HUB</div>
+</header>
+
+<!-- HOME PAGE -->
+
+<div class="page active" id="home">
+<main class="container">
+
+ <section class="hero">
+  <div class="hero-label">YOUR PERSONAL LEARNING SPACE</div>
+  <h2>Welcome to<br><span>STUDY KARO</span></h2>
+  <p>Explore. Learn. Grow. Discover your favourite
+  educational platforms and make every day count.</p>
+  <div class="hero-bottom">✦ Designed for curious minds</div>
+ </section>
+
+ <div class="section-head">
+  <h3>Explore Platforms</h3>
+  <span>07 PLATFORMS</span>
+ </div>
+
+ <section class="app-list">
+
+  <!-- PW -->
+
+  <div class="app-card reveal" onclick="showPW()">
+   <div class="app-logo pw-logo">
+    <img src="pw-logo.png" alt="PW">
+   </div>
+   <div class="app-name">Pee Dablu</div>
+   <div class="app-subtitle">Physics Wallah</div>
+   <p class="app-description">
+    Your destination for online education, academic
+    projects, lectures and learning resources.
+   </p>
+   <div class="features">
+    <span class="feature">📚 Online Classes</span>
+    <span class="feature">🎯 Projects</span>
+    <span class="feature">✏️ Learning</span>
+   </div>
+   <button class="app-open">Explore PW →</button>
+  </div>
+
+  <!-- KHAN ACADEMY -->
+
+  <div class="app-card reveal"
+   onclick="openSite('https://www.khanacademy.org/')">
+   <div class="app-logo ka-logo">KA</div>
+   <div class="app-name">Khan Academy</div>
+   <div class="app-subtitle">Learn without limits</div>
+   <p class="app-description">
+    Practice lessons and build understanding
+    through structured educational content.
+   </p>
+   <div class="features">
+    <span class="feature">📖 Mathematics</span>
+    <span class="feature">🔬 Science</span>
+    <span class="feature">🌍 Learning</span>
+   </div>
+   <button class="app-open">Explore Platform →</button>
+  </div>
+
+  <!-- UNACADEMY -->
+
+  <div class="app-card reveal"
+   onclick="openSite('https://unacademy.com/')">
+   <div class="app-logo ua-logo">UA</div>
+   <div class="app-name">Unacademy</div>
+   <div class="app-subtitle">Learn from educators</div>
+   <p class="app-description">
+    Explore educational courses, lessons and
+    learning opportunities across subjects.
+   </p>
+   <div class="features">
+    <span class="feature">🎓 Courses</span>
+    <span class="feature">📚 Classes</span>
+    <span class="feature">📝 Preparation</span>
+   </div>
+   <button class="app-open">Explore Platform →</button>
+  </div>
+
+  <!-- VEDANTU -->
+
+  <div class="app-card reveal"
+   onclick="openSite('https://www.vedantu.com/')">
+   <div class="app-logo ve-logo">V</div>
+   <div class="app-name">Vedantu</div>
+   <div class="app-subtitle">Interactive learning</div>
+   <p class="app-description">
+    Explore live learning, educational resources
+    and interactive study experiences.
+   </p>
+   <div class="features">
+    <span class="feature">🎥 Live Classes</span>
+    <span class="feature">📘 Courses</span>
+    <span class="feature">✏️ Practice</span>
+   </div>
+   <button class="app-open">Explore Platform →</button>
+  </div>
+
+  <!-- MAGNET BRAINS -->
+
+  <div class="app-card reveal"
+   onclick="openSite('https://www.magnetbrains.com/')">
+   <div class="app-logo mb-logo">MB</div>
+   <div class="app-name">Magnet Brains</div>
+   <div class="app-subtitle">Study with clarity</div>
+   <p class="app-description">
+    Find educational videos and subject-wise
+    learning resources for students.
+   </p>
+   <div class="features">
+    <span class="feature">🎬 Video Lectures</span>
+    <span class="feature">📚 Subjects</span>
+    <span class="feature">🎯 Learning</span>
+   </div>
+   <button class="app-open">Explore Platform →</button>
+  </div>
+
+  <!-- DIKSHA -->
+
+  <div class="app-card reveal"
+   onclick="openSite('https://diksha.gov.in/')">
+   <div class="app-logo dk-logo">D</div>
+   <div class="app-name">DIKSHA</div>
+   <div class="app-subtitle">Digital learning initiative</div>
+   <p class="app-description">
+    Access digital educational resources and
+    learning materials for school education.
+   </p>
+   <div class="features">
+    <span class="feature">📖 E-Books</span>
+    <span class="feature">🎥 Resources</span>
+    <span class="feature">🏫 Education</span>
+   </div>
+   <button class="app-open">Explore Platform →</button>
+  </div>
+
+  <!-- NCERT -->
+
+  <div class="app-card reveal"
+   onclick="openSite('https://ncert.nic.in/')">
+   <div class="app-logo nc-logo">N</div>
+   <div class="app-name">NCERT</div>
+   <div class="app-subtitle">Official study resources</div>
+   <p class="app-description">
+    Explore textbooks, academic publications
+    and official educational resources.
+   </p>
+   <div class="features">
+    <span class="feature">📕 Textbooks</span>
+    <span class="feature">📚 Syllabus</span>
+    <span class="feature">📝 Resources</span>
+   </div>
+   <button class="app-open">Explore Platform →</button>
+  </div>
+
+ </section>
+</main>
+</div>
+
+<!-- PHYSICS WALLAH PAGE -->
+
+<div class="page" id="pwPage">
+<main class="container">
+
+ <button class="back-btn" onclick="goHome()">← Back to Study Karo</button>
+
+ <section class="pw-hero">
+  <img src="pw-logo.png" class="pw-big-logo" alt="PW Logo">
+  <h2>Physics Wallah</h2>
+  <p>Your dedicated PW learning space.</p>
+ </section>
+
+ <div class="project-heading">
+  <h3>📁 My Projects</h3>
+  <p>Explore your available academic projects.</p>
+ </div>
+
+ <div class="project-card" onclick="openProject()">
+  <div class="project-row">
+   <div class="folder-icon">📁</div>
+   <div class="project-info">
+    <small>PHYSICS WALLAH</small>
+    <h3>Project 45</h3>
+    <p>Class 10th • Academic Project</p>
+   </div>
+   <span style="font-size:25px;color:#c69b50">›</span>
+  </div>
+
+  <div class="project-bottom">
+   <span>📚 CLASS 10TH</span>
+   <button>OPEN PROJECT →</button>
+  </div>
+ </div>
+
+</main>
+</div>
+
+<footer>
+ <p>LEARN • EXPLORE • ACHIEVE</p>
+ <p style="margin-top:8px">Designed by <strong>Gaurav</strong> ✦</p>
+ <p>© 2026 STUDY KARO</p>
+</footer>
+
+<script>
+
+// Scroll reveal animation
+
+const observer=new IntersectionObserver((entries)=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+ observer.observe(el);
+});
+
+// Page navigation
+
+function showPW(){
+ document.getElementById("home").classList.remove("active");
+ document.getElementById("pwPage").classList.add("active");
+ history.pushState({page:"pw"},"","#physics-wallah");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){
+ document.getElementById("pwPage").classList.remove("active");
+ document.getElementById("home").classList.add("active");
+ history.pushState({page:"home"},"","#home");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+window.addEventListener("popstate",()=>{
+ if(location.hash==="#physics-wallah"){
+  document.getElementById("home").classList.remove("active");
+  document.getElementById("pwPage").classList.add("active");
+ }else{
+  document.getElementById("pwPage").classList.remove("active");
+  document.getElementById("home").classList.add("active");
+ }
+ window.scrollTo(0,0);
+});
+
+// External links
+
+function openSite(url){
+ window.open(url,"_blank");
+}
+
+// Project 45
+
+function openProject(){
+ window.open(
+  "https://pw.studyparcham.in/#study-view",
+  "_blank"
+ );
+}
+
+</script>
+</body>
+</html>
