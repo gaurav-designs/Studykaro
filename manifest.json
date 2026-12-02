@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Study Karo",
+  "short_name": "Study Karo",
+  "description": "Study Karo - Your personal learning space",
+  "lang": "en-IN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f3f2ec",
+  "theme_color": "#173d33",
+  "categories": [
+    "education"
+  ]
+}
