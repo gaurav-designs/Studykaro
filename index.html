@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ee">
+<title>STUDY KARO</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f7f5ee;--green:#174c3b;--gold:#c69b50;--text:#1b3029;--muted:#718078}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;overflow-x:hidden;min-height:100vh}
+body:before,body:after{content:"";position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(100px);opacity:.4;pointer-events:none;z-index:-1}
+body:before{background:#c4dfc9;top:-100px;right:-100px}
+body:after{background:#eadbbd;bottom:-100px;left:-100px}
+header{height:75px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;background:#fffdf8ed;border-bottom:1px solid #e9e4d8;position:sticky;top:0;z-index:20;backdrop-filter:blur(15px)}
+.brand{display:flex;align-items:center;gap:11px}.brand-icon{width:44px;height:44px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:23px;box-shadow:0 5px 15px #174c3b35}
+.brand h1{font-size:20px;letter-spacing:1px;color:var(--green)}.brand h1 span{color:var(--gold)}
+.header-tag{color:var(--green);background:#e8f0e8;padding:8px 11px;border-radius:20px;font-size:10px;font-weight:bold}
+.page{display:none;animation:pageIn .5s ease}.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.container{width:100%;max-width:620px;padding:25px 17px 50px;margin:auto}
+.hero{padding:31px 24px;border-radius:24px;background:linear-gradient(130deg,#174c3b,#28654b);color:white;position:relative;overflow:hidden;box-shadow:0 12px 30px #174c3b25}
+.hero:after{content:"✦";position:absolute;font-size:150px;right:12px;top:-35px;color:#ffffff12}
+.hero-label{color:#e6c88b;font-size:11px;letter-spacing:2px;font-weight:bold}
+.hero h2{font-size:30px;line-height:1.3;margin:15px 0 10px}.hero h2 span{color:#e8c780}
+.hero p{font-size:13px;color:#e2eee5;line-height:1.8;max-width:370px}
+.hero-bottom{margin-top:22px;color:#e9d5a8;font-size:11px}
+.section-head{margin:31px 2px 17px;display:flex;justify-content:space-between;align-items:center}
+.section-head h3{font-size:19px;color:var(--green)}.section-head span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.app-list{display:flex;flex-direction:column;gap:19px}
+.app-card{width:100%;background:#fffefa;border:1px solid #e8e2d5;border-radius:22px;padding:23px 19px;text-align:center;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 6px 20px #47391b0b;transition:.35s}
+.app-card:before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#174c3b,#c69b50)}
+.app-card:hover{transform:translateY(-5px);border-color:#b5c9ad;box-shadow:0 13px 30px #174c3b15}
+.reveal{opacity:0;transform:translateY(45px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.app-logo{width:94px;height:94px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:29px;font-weight:900;border:5px solid #fff;box-shadow:0 5px 18px #00000015;animation:logoFloat 4s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.app-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pw-logo{background:white;color:#111}.ka-logo{background:#e0f1df;color:#248347}.ua-logo{background:#e6e8ff;color:#5557ba}.ve-logo{background:#e0f1fa;color:#1679ae}.mb-logo{background:#fff0df;color:#c36a30}.dk-logo{background:#ddf2f1;color:#147b79}.nc-logo{background:#eee4f8;color:#7d45a1}
+.app-name{font-size:19px;margin-top:15px;color:#214735;font-weight:750}.app-subtitle{color:#89928a;font-size:12px;margin-top:6px}
+.app-description{color:#69776e;font-size:12px;line-height:1.8;margin:15px auto 13px;max-width:390px}
+.features{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-bottom:17px}
+.feature{padding:7px 10px;background:#f1f4ed;color:#46614e;border-radius:20px;font-size:10px}
+.app-open{border:0;border-radius:11px;padding:11px 20px;background:var(--green);color:white;font-weight:bold;font-size:12px;cursor:pointer;transition:.3s}
+.app-open:hover{background:#286b4c;transform:scale(1.04)}
+footer{border-top:1px solid #e5dfd1;text-align:center;padding:25px 10px}
+footer p{color:#829087;font-size:11px;line-height:1.9}footer strong{color:var(--green)}
+.back-btn{padding:11px 15px;border-radius:11px;border:1px solid #dce3d9;background:#fff;color:#174c3b;font-weight:bold;cursor:pointer;margin-bottom:20px}
+.pw-hero{background:linear-gradient(140deg,#174c3b,#326a4e);color:white;border-radius:23px;padding:32px 18px;text-align:center}
+.pw-big-logo{height:135px;width:135px;border-radius:50%;object-fit:cover;background:white;border:5px solid white;box-shadow:0 0 30px #ffffff45;animation:logoFloat 4s infinite}
+.pw-hero h2{font-size:25px;margin-top:17px}.pw-hero p{color:#dbe9dc;font-size:12px;margin-top:8px}
+.project-heading{margin:30px 0 16px}.project-heading h3{font-size:20px;color:var(--green)}.project-heading p{color:var(--muted);font-size:12px;margin-top:7px}
+.project-card{padding:21px;background:#fffefa;border:1px solid #e6decc;border-radius:19px;cursor:pointer;transition:.3s;box-shadow:0 7px 20px #00000009}
+.project-card:hover{transform:translateY(-5px);border-color:#c69b50;box-shadow:0 12px 25px #174c3b17}
+.project-row{display:flex;align-items:center;gap:15px}.folder-icon{height:60px;width:60px;background:#f5ecd8;border-radius:16px;display:grid;place-items:center;font-size:32px}
+.project-info{flex:1}.project-info small{color:#b38b43;font-weight:bold;font-size:10px;letter-spacing:1px}.project-info h3{color:#174c3b;font-size:18px;margin:7px 0}.project-info p{color:#829087;font-size:11px}
+.project-bottom{border-top:1px solid #eee9dd;margin-top:19px;padding-top:14px;display:flex;align-items:center;justify-content:space-between}
+.project-bottom span{color:#77857a;font-size:11px}.project-bottom button{border:0;background:var(--green);color:white;padding:10px 15px;border-radius:10px;font-weight:bold}
+@media(max-width:380px){.hero h2{font-size:26px}.app-card{padding:21px 13px}}
+
+/* Project 45 visual card */
+.project-card{padding:0!important;background:#f1efff!important;border:1px solid #e4e0f5!important;border-radius:23px!important;overflow:hidden;box-shadow:0 8px 26px #4338a015!important;margin-bottom:22px;transition:.3s}
+.project-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px #4338a022!important}
+.project-banner{height:230px;position:relative;overflow:hidden;background:linear-gradient(135deg,#f1dfc9,#f8e9d8 55%,#e8c99e)}
+.project-banner img{width:100%;height:100%;display:block;object-fit:cover}
+.banner-placeholder{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;color:#9b805f;background:repeating-linear-gradient(35deg,#f4e5d4,#f4e5d4 18px,#f0dfcc 18px,#f0dfcc 19px)}
+.banner-placeholder b{font-size:17px;letter-spacing:1px}.banner-placeholder small{font-size:11px}
+.favorite{position:absolute;right:15px;top:15px;width:48px;height:48px;border:0;border-radius:50%;background:#4b4548a8;color:white;font-size:29px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(5px);z-index:2}
+.favorite.active{color:#ff5573;background:#fff}
+.project-content{padding:24px 22px 21px}.project-tags{display:flex;gap:9px;margin-bottom:18px}
+.project-tag{padding:8px 13px;border-radius:8px;font-size:12px;color:#655a9f;background:#e3def8;border:1px solid #d3ccef}.project-tag.alt{color:#398d7c;background:#dcefeb;border-color:#c9e5df}
+.project-title{font-size:20px;line-height:1.45;font-weight:400;color:#363344;margin-bottom:24px}
+.project-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 5px 4px 15px;background:#e2def7;border:1px solid #d5ceef;border-radius:16px;min-height:70px}
+.project-date{font-size:14px;color:#5e587f;display:flex;align-items:center;gap:9px}
+.study-btn{border:0;border-radius:14px;padding:17px 21px;background:linear-gradient(110deg,#6552dc,#5540d1);color:white;font-size:15px;font-weight:700;box-shadow:0 5px 12px #5b4bd34d;cursor:pointer;white-space:nowrap}.study-btn span{font-size:20px;margin-left:8px}
+@media(max-width:390px){.project-banner{height:195px}.project-content{padding:20px 16px}.project-title{font-size:18px}.study-btn{padding:14px 15px;font-size:13px}.project-date{font-size:12px}}
+/* Project 45 server selector */
+.server-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(16,25,21,.65);backdrop-filter:blur(6px);z-index:100000}
+.server-overlay.show{display:flex}
+.server-dialog{width:100%;max-width:360px;background:#fffefa;border:1px solid #e8e2d5;border-radius:23px;padding:25px 21px;box-shadow:0 20px 60px #0004;animation:serverIn .25s ease}
+@keyframes serverIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.server-dialog h2{font-size:21px;color:#174c3b;text-align:center;margin:3px 0 7px}
+.server-dialog>p{font-size:12px;color:#718078;text-align:center;margin-bottom:20px}
+.server-option{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:15px;margin-top:11px;border:1px solid #e4e9df;border-radius:15px;background:#f8faf5;cursor:pointer;transition:.2s}
+.server-option:hover{border-color:#174c3b;transform:translateY(-2px);background:#eef5ed}
+.server-symbol{width:43px;height:43px;border-radius:12px;background:#e5f1e7;color:#174c3b;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.server-option strong{display:block;color:#214735;font-size:14px}
+.server-option small{display:block;color:#829087;font-size:11px;margin-top:4px}
+.server-status{margin-left:auto;color:#25834d;font-size:10px;font-weight:700;white-space:nowrap}
+.server-cancel{display:block;margin:17px auto 0;border:0;background:transparent;color:#718078;padding:8px 15px;font-size:13px;cursor:pointer}
+</style>
+
+<style id="study-karo-golden-theme">
+/* Unified premium cream + golden theme across the home page and inner pages */
+:root{--bg:#f6f1e4;--green:#8a641c;--gold:#c89524;--text:#302819;--muted:#897957}
+body{background:radial-gradient(ellipse at 8% 4%,#fff9e9 0%,transparent 34%),radial-gradient(ellipse at 94% 88%,#efdfb8 0%,transparent 32%),linear-gradient(145deg,#f8f4e9 0%,#f4edda 52%,#efe2c2 100%);color:#302819}
+body:before{background:#e8cb83;opacity:.23}body:after{background:#d8b66a;opacity:.18}
+header{background:#fffaf0ed;border-bottom:1px solid #e8d9b5;box-shadow:0 5px 22px #80601b0b}
+.brand-icon{background:linear-gradient(145deg,#c99a2e,#9b7019);box-shadow:0 5px 15px #a77a2435}
+.brand h1{color:#5a4217}.brand h1 span{color:#c18b1c}
+.header-tag{color:#8a641c;background:#f5e9c9}
+.hero,.pw-hero{background:radial-gradient(circle at 88% 12%,#f5d98e55,transparent 34%),linear-gradient(135deg,#8d671d,#bd8c2c 58%,#d4ad58);color:#fffdf6;box-shadow:0 12px 30px #8a641c24}
+.hero-label{color:#ffedbd}.hero h2 span{color:#ffe19a}.hero p,.pw-hero p{color:#fff3d6}.hero-bottom{color:#ffdf9b}
+.section-head h3,.project-heading h3{color:#705019}
+.section-head span,.project-heading p{color:#927b50}
+.app-card{background:linear-gradient(145deg,#fffdf7,#fff8e9);border-color:#e7d8b5;box-shadow:0 7px 22px #82601a0c}
+.app-card:before{background:linear-gradient(90deg,#a87919,#e0bd66,#a87919)}
+.app-card:hover{border-color:#d4b45e;box-shadow:0 13px 30px #8a641c18}
+.app-name{color:#5a4217}.app-subtitle,.app-description{color:#897957}
+.feature{background:#f6edd7;color:#80601f}
+.app-open,.back-btn{background:linear-gradient(110deg,#b98722,#d1a844);color:#fffdf6;border:1px solid #c79a39;box-shadow:0 4px 12px #a77a2425}
+.app-open:hover{background:#9c701a}
+.back-btn{border:1px solid #e1cf9f}
+.pw-big-logo{border-color:#fff8e8;box-shadow:0 0 30px #fff4d255}
+.project-heading{color:#705019}
+/* Keep project cards in the same warm golden palette */
+.project-card{background:linear-gradient(145deg,#fffdf7,#fbf2dc)!important;border-color:#e7d8b5!important;box-shadow:0 8px 26px #80601b12!important}
+.project-card:hover{border-color:#d4b45e!important;box-shadow:0 14px 32px #80601b1c!important}
+.project-banner{background:linear-gradient(135deg,#f4e5c3,#fbf2df 55%,#e9d19b)}
+.banner-placeholder{color:#98742c;background:repeating-linear-gradient(35deg,#f7edd8,#f7edd8 18px,#f1e4c9 18px,#f1e4c9 19px)}
+.project-tag{color:#80601f;background:#f5e9c9;border-color:#e7d5a5}
+.project-tag.alt{color:#8c6a27;background:#f8f0dc;border-color:#eadbb9}
+.project-title{color:#3b301e}
+.project-meta{background:#f5ebd3;border-color:#e8d7ae}
+.project-date{color:#765a24}
+.study-btn{background:linear-gradient(110deg,#bd8b22,#d3a943);box-shadow:0 5px 12px #a77a2438;color:#fffdf6}
+.favorite.active{color:#c83f49}
+.server-dialog{background:linear-gradient(145deg,#fffdf7,#fbf2df);border-color:#e7d8b5}
+.server-dialog h2{color:#705019}
+.server-option{background:#fbf5e7;border-color:#e8d9b7}
+.server-option:hover{border-color:#c99b35;background:#f7edda}
+.server-symbol{background:#f3e5c2;color:#956b19}
+.server-option strong{color:#5a4217}.server-option small{color:#927b50}
+.server-cancel{color:#927b50}
+footer:not(.info-footer){border-color:#e8d9b5}
+footer:not(.info-footer) p{color:#897957}footer:not(.info-footer) strong{color:#8a641c}
+@media(prefers-reduced-motion:reduce){.app-card,.project-card,.app-open{transition:none}}
+</style>
+
+
+<style id="study-karo-refined-theme">
+/* Refined premium palette: deep forest, soft ivory and restrained champagne gold */
+:root{--bg:#f3f2ec;--green:#173d33;--gold:#c4a46a;--text:#24332d;--muted:#77827a}
+body{background:radial-gradient(ellipse at 8% 4%,#ffffff 0%,transparent 36%),radial-gradient(ellipse at 94% 88%,#e5e9df 0%,transparent 34%),linear-gradient(145deg,#f6f5ef 0%,#f0f1e9 55%,#e9eee7 100%);color:#24332d}
+body:before{background:#b9cbbd;opacity:.22}body:after{background:#d8c9a8;opacity:.16}
+header{background:#fbfbf7ed;border-bottom:1px solid #e3e6dd;box-shadow:0 5px 22px #173d3309}
+.brand-icon{background:linear-gradient(145deg,#1d5142,#173d33);box-shadow:0 5px 15px #173d3330}
+.brand h1{color:#173d33}.brand h1 span{color:#b49356}
+.header-tag{color:#315b4d;background:#e8eee7}
+.hero,.pw-hero{background:radial-gradient(circle at 88% 12%,#c9ad6b35,transparent 34%),linear-gradient(130deg,#153d33 0%,#205444 58%,#2d6652 100%);box-shadow:0 14px 34px #173d3328}
+.hero-label{color:#e4cf9e}.hero h2 span{color:#e6cd91}.hero p,.pw-hero p{color:#e3eee7}.hero-bottom{color:#dfc891}
+.section-head h3,.project-heading h3{color:#244a3d}.section-head span,.project-heading p{color:#7e897f}
+.app-card{background:linear-gradient(145deg,#fffefa,#f8faf5);border-color:#e2e8df;box-shadow:0 7px 22px #1b40330c}
+.app-card:before{background:linear-gradient(90deg,#1c5141,#c4a46a,#1c5141)}
+.app-card:hover{border-color:#b8cbbd;box-shadow:0 13px 30px #173d3318}
+.app-name{color:#244a3d}.app-subtitle,.app-description{color:#77827a}
+.feature{background:#edf2eb;color:#476354}
+.app-open,.back-btn{background:linear-gradient(110deg,#1c5141,#28634f);color:#fff;border:1px solid #285b49;box-shadow:0 4px 12px #173d3322}
+.app-open:hover{background:#153d33}.back-btn{border-color:#d9e3d9}
+.project-card{background:linear-gradient(145deg,#fffefa,#f7f8f2)!important;border-color:#e1e6dc!important;box-shadow:0 8px 26px #173d3310!important}
+.project-card:hover{border-color:#bdcdbd!important;box-shadow:0 14px 32px #173d3319!important}
+.project-banner{background:linear-gradient(135deg,#e9e6d9,#f5f2e8 55%,#dce6dc)}
+.banner-placeholder{color:#6c806e;background:repeating-linear-gradient(35deg,#f0f2e9,#f0f2e9 18px,#e9eee5 18px,#e9eee5 19px)}
+.project-tag{color:#496a59;background:#eaf0e8;border-color:#d6e2d5}
+.project-tag.alt{color:#8a7044;background:#f3eee2;border-color:#e7dcc4}
+.project-title{color:#293a32}
+.project-meta{background:#eef2e9;border-color:#dfe7dc}.project-date{color:#526b5c}
+.study-btn{background:linear-gradient(110deg,#1c5141,#2a6651);box-shadow:0 5px 12px #173d3338;color:white}
+.server-dialog{background:linear-gradient(145deg,#fffefa,#f2f5ee);border-color:#dfe7dc}
+.server-dialog h2{color:#244a3d}.server-option{background:#f5f7f1;border-color:#dfe7dc}
+.server-option:hover{border-color:#9fb9a4;background:#edf3eb}.server-symbol{background:#e4eee3;color:#24513f}
+.server-option strong{color:#294b3e}.server-option small,.server-cancel{color:#78857b}
+footer:not(.info-footer){border-color:#e0e6dd}footer:not(.info-footer) p{color:#77827a}footer:not(.info-footer) strong{color:#244a3d}
+/* Home hero text motion */
+.home-headline{opacity:0;animation:homeHeadlineIn .9s ease .12s forwards}
+@keyframes homeHeadlineIn{from{opacity:0;transform:translateY(16px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.home-type-line{display:inline-flex;align-items:center;min-height:26px;margin:1px 0 13px;padding:6px 11px;border:1px solid #ffffff2b;border-radius:30px;background:#ffffff12;color:#f0dfb8;font-size:11px;letter-spacing:.35px;animation:softFloat 3.8s ease-in-out infinite}
+.home-type-line:after{content:"";width:2px;height:13px;margin-left:4px;background:#e5cb8e;animation:typeCursor .75s steps(2,end) infinite}
+@keyframes typeCursor{50%{opacity:0}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hero-float-note{display:inline-block;margin-top:15px;padding:8px 12px;border-radius:30px;background:#ffffff12;border:1px solid #ffffff20;color:#e9d7aa;font-size:10px;letter-spacing:.4px;animation:softFloat 4.5s ease-in-out infinite}
+/* Footer becomes calm ivory with forest-green structure and small gold highlights */
+.info-footer{background:radial-gradient(ellipse at 10% 0%,#ffffff 0%,transparent 38%),linear-gradient(145deg,#f4f5ef,#e9eee7 100%);color:#263a31;border-color:#dce5da}
+.info-footer:before,.info-footer:after{border-color:#b99a5b22;box-shadow:0 0 0 24px #b99a5b08,0 0 0 52px #b99a5b05}
+.info-kicker,.info-credit small{color:#9a7a43}
+.info-top h2{color:#1d493b}.info-top p{color:#66766b}
+.info-type-line{color:#9b7c45}
+.info-block{background:linear-gradient(145deg,#fffefa,#f5f7f1);border-color:#dfe7dc;box-shadow:0 7px 22px #173d330a}
+.info-block h3{color:#294b3e}.info-block .info-subline{color:#a18450}
+.info-block p,.info-block li{color:#68776c}
+.info-pill{border-color:#e4dcc8;background:#f4f0e5;color:#806b43}
+.info-disclaimer{background:linear-gradient(135deg,#f8f8f2,#edf2e9);border-color:#dce5da;border-left-color:#b99a5b;box-shadow:0 7px 22px #173d330a}
+.info-disclaimer h3{color:#294b3e}.info-disclaimer .info-subline{color:#9b7c45}.info-disclaimer p{color:#68776c}
+.info-credit{border-color:#d7e1d5}.info-credit strong{color:#9a7941;text-shadow:0 3px 12px #b99a5b1f}.info-credit p{color:#78847a}.info-credit .info-motto{color:#496b58}
+@media(max-width:560px){.home-type-line{font-size:10px}.hero-float-note{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.home-headline,.home-type-line,.hero-float-note{animation:none;opacity:1;transform:none}.home-type-line:after{animation:none}}
+</style>
+
+
+<style id="final-hero-color-tweak">
+/* Only the two requested hero sections are recoloured; the rest of the theme stays unchanged. */
+.hero{
+  background:radial-gradient(circle at 88% 12%,#ffffffb8,transparent 34%),
+             linear-gradient(132deg,#f3e6e8 0%,#f7edf0 52%,#eee8f3 100%);
+  color:#3d3440;
+  border:1px solid #e8dce4;
+  box-shadow:0 14px 34px #8c71851c;
+}
+.hero:after{color:#9b7b9220}
+.hero-label{color:#98758a}
+.hero h2,.hero h2 span{color:#3d3440}
+.hero h2 span{color:#9a718a}
+.hero p{color:#716471}
+.hero-bottom{color:#98758a}
+.home-type-line{
+  background:#ffffff88;
+  border-color:#d9c5d3a8;
+  color:#76576f;
+  box-shadow:0 5px 16px #8c718510;
+}
+.home-type-line:after{background:#a77e98}
+.hero-float-note{
+  background:#ffffff80;
+  border-color:#dfcbd8;
+  color:#805e76;
+}
+.pw-hero{
+  background:radial-gradient(circle at 85% 10%,#ffffffb8,transparent 35%),
+             linear-gradient(135deg,#e7edf7 0%,#edf0f8 52%,#e9e6f2 100%);
+  color:#30394c;
+  border:1px solid #dce3ef;
+  box-shadow:0 14px 34px #64748b1c;
+}
+.pw-hero h2{color:#30394c}
+.pw-hero p{color:#69758a}
+@media(prefers-reduced-motion:reduce){.home-type-line:after{animation:none}}
+</style>
+
+
+<style id="batch-search-styles">
+.batch-search-wrap{margin:0 0 20px}
+.batch-search-box{display:flex;align-items:center;gap:11px;padding:0 15px;background:#fffefa;border:1px solid #dfe5dc;border-radius:15px;box-shadow:0 6px 18px #173d330b;transition:border-color .2s,box-shadow .2s}
+.batch-search-box:focus-within{border-color:#8ba995;box-shadow:0 0 0 4px #1c514114}
+.batch-search-icon{font-size:19px;color:#6c806e;flex-shrink:0}
+#batchSearchInput{width:100%;min-width:0;height:53px;border:0;outline:0;background:transparent;color:#24332d;font-size:14px;font-family:inherit}
+#batchSearchInput::placeholder{color:#929b92}
+.batch-search-hint{margin:8px 3px 0;color:#78857b;font-size:11px}
+#batchSearchEmpty{display:none;padding:22px 15px;text-align:center;color:#77827a;background:#fffefa;border:1px dashed #cbd6ca;border-radius:16px;font-size:13px}
+</style>
+
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="theme-color" content="#173d33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Study Karo">
+
+</head>
+<body>
+<header>
+ <div class="brand"><div class="brand-icon">📚</div><h1>STUDY <span>KARO</span></h1></div>
+ <div class="header-tag">✦ LEARNING HUB</div>
+</header>
+
+<div class="page active" id="home">
+<main class="container">
+ <section class="hero">
+  <div class="hero-label">YOUR PERSONAL LEARNING SPACE</div>
+  <h2 class="home-headline">Welcome to<br><span>STUDY KARO</span></h2>
+  <div class="home-type-line" data-type="Learn freely. Explore endlessly. Grow every day."><span class="typing-text">Learn freely. Explore endlessly. Grow every day.</span></div>
+  <p>Explore. Learn. Grow. Discover your favourite educational platforms and make every day count.</p>
+  <div class="hero-float-note">✦ &nbsp; Your journey, your pace</div>
+  <div class="hero-bottom">✦ Designed by 𝓖𝓪𝓾𝓻𝓪𝓿 </div>
+ </section>
+ <div class="section-head"><h3>Explore Platforms</h3><span>07 PLATFORMS</span></div>
+ <section class="app-list">
+  <div class="app-card reveal" onclick="showPW()">
+   <div class="app-logo pw-logo"><img src="pw-logo.png" alt="PW"></div>
+   <div class="app-name">Pee Dablu</div><div class="app-subtitle">Physics Wallah</div>
+   <p class="app-description">Your destination for online education, academic projects, lectures and learning resources.</p>
+   <div class="features"><span class="feature">📚 Online Classes</span><span class="feature">🎯 Projects</span><span class="feature">✏️ Learning</span></div>
+   <button class="app-open">Explore PW →</button>
+  </div>
+  <div class="app-card reveal" onclick="openSite('https://www.khanacademy.org/')">
+   <div class="app-logo ka-logo">KA</div><div class="app-name">Khan Academy</div><div class="app-subtitle">Learn without limits</div>
+   <p class="app-description">Practice lessons and build understanding through structured educational content.</p>
+   <div class="features"><span class="feature">📖 Mathematics</span><span class="feature">🔬 Science</span><span class="feature">🌍 Learning</span></div><button class="app-open">Explore Platform →</button>
+  </div>
+  <div class="app-card reveal" onclick="openSite('https://unacademy.com/')">
+   <div class="app-logo ua-logo">UA</div><div class="app-name">Unacademy</div><div class="app-subtitle">Learn from educators</div>
+   <p class="app-description">Explore educational courses, lessons and learning opportunities across subjects.</p>
+   <div class="features"><span class="feature">🎓 Courses</span><span class="feature">📚 Classes</span><span class="feature">📝 Preparation</span></div><button class="app-open">Explore Platform →</button>
+  </div>
+  <div class="app-card reveal" onclick="openSite('https://www.vedantu.com/')">
+   <div class="app-logo ve-logo">V</div><div class="app-name">Vedantu</div><div class="app-subtitle">Interactive learning</div>
+   <p class="app-description">Explore live learning, educational resources and interactive study experiences.</p>
+   <div class="features"><span class="feature">🎥 Live Classes</span><span class="feature">📘 Courses</span><span class="feature">✏️ Practice</span></div><button class="app-open">Explore Platform →</button>
+  </div>
+  <div class="app-card reveal" onclick="openSite('https://www.magnetbrains.com/')">
+   <div class="app-logo mb-logo">MB</div><div class="app-name">Magnet Brains</div><div class="app-subtitle">Study with clarity</div>
+   <p class="app-description">Find educational videos and subject-wise learning resources for students.</p>
+   <div class="features"><span class="feature">🎬 Video Lectures</span><span class="feature">📚 Subjects</span><span class="feature">🎯 Learning</span></div><button class="app-open">Explore Platform →</button>
+  </div>
+  <div class="app-card reveal" onclick="openSite('https://diksha.gov.in/')">
+   <div class="app-logo dk-logo">D</div><div class="app-name">DIKSHA</div><div class="app-subtitle">Digital learning initiative</div>
+   <p class="app-description">Access digital educational resources and learning materials for school education.</p>
+   <div class="features"><span class="feature">📖 E-Books</span><span class="feature">🎥 Resources</span><span class="feature">🏫 Education</span></div><button class="app-open">Explore Platform →</button>
+  </div>
+  <div class="app-card reveal" onclick="openSite('https://ncert.nic.in/')">
+   <div class="app-logo nc-logo">N</div><div class="app-name">NCERT</div><div class="app-subtitle">Official study resources</div>
+   <p class="app-description">Explore textbooks, academic publications and official educational resources.</p>
+   <div class="features"><span class="feature">📕 Textbooks</span><span class="feature">📚 Syllabus</span><span class="feature">📝 Resources</span></div><button class="app-open">Explore Platform →</button>
+  </div>
+ </section>
+</main>
+</div>
+
+<div class="page" id="pwPage">
+<main class="container">
+ <button class="back-btn" onclick="goHome()">← Back to Study Karo</button>
+ <section class="pw-hero">
+  <img src="pw-logo.png" class="pw-big-logo" alt="PW Logo">
+  <h2>Pee Dablew</h2><p>Your dedicated PW learning space.</p>
+ </section>
+ <div class="project-heading"><h3>📁 My Projects</h3><p>Explore your available academic projects.</p></div>
+  <div class="batch-search-wrap">
+    <label class="batch-search-box" for="batchSearchInput">
+      <span class="batch-search-icon" aria-hidden="true">⌕</span>
+      <input id="batchSearchInput" type="search" placeholder="Search any batch... (e.g. Udaan, Arjuna, Class 10th)" autocomplete="off" oninput="searchBatches(this.value)">
+    </label>
+    <p class="batch-search-hint">🔎 Batch name, class, exam ya course type se search karein.</p>
+  </div>
+  <div id="batchSearchEmpty" role="status">Koi matching batch nahi mila. Dusra naam search karein.</div>
+ <article class="project-card">
+  <div class="project-banner">
+   <button class="favorite" aria-label="Add to favorites" onclick="toggleFavorite(this,event)">♡</button>
+   <!-- Put your banner image beside index.html and name it project45.jpg -->
+   <div class="banner-placeholder" id="projectPlaceholder"><b>PROJECT 45</b><small>ADD YOUR PROJECT IMAGE HERE</small></div>
+   <img id="projectImage" src="project45.jpg" alt="Project 45 banner" style="display:none" onload="this.style.display='block';document.getElementById('projectPlaceholder').style.display='none'" onerror="this.style.display='none'">
+  </div>
+  <div class="project-content">
+   <div class="project-tags"><span class="project-tag">Class 10th</span><span class="project-tag alt">CBSE</span></div>
+   <h2 class="project-title">Project 45 Class 10th</h2>
+   <div class="project-meta">
+    <div class="project-date"><span>▦</span><span>Class 10th</span></div>
+    <button class="study-btn" onclick="openServerPopup(event)">Let's Study <span>→</span></button>
+   </div>
+  </div>
+ </article>
+
+ 
+<article class="project-card">
+  <div class="project-banner">
+    <img src="project46.jpg" alt="Project 46">
+  </div>
+
+  <div class="project-content">
+    <div class="tags">
+      <span class="tag">Class 10th</span>
+      <span class="tag alt">CBSE</span>
+    </div>
+
+    <h2 class="project-title">
+      Udaan Classs 10th 2027
+    </h2>
+
+    <div class="project-meta">
+      <div class="project-date">
+        📚 Class 10th
+      </div>
+
+      <button class="study-btn"
+  onclick="window.open('https://s2-cdn.studyratna.cc/#batch/67790151518b938bc630052d?type=new','_blank')">
+  Let's Study →
+      </button>
+    </div>
+  </div>
+</article>
+
+<!-- UMANG 2027 -->
+<article class="project-card">
+  <div class="project-banner">
+    <img src="umang.jpg" alt="Umang 2027">
+  </div>
+
+  <div class="project-content">
+    <div class="project-tags">
+      <span class="project-tag">Class 8th</span>
+      <span class="project-tag alt">2027</span>
+    </div>
+
+    <h2 class="project-title">Umang 2027</h2>
+
+    <div class="project-meta">
+      <div class="project-date">
+        📚 Learning Batch
+      </div>
+
+      <button class="study-btn"
+        onclick="window.open('https://s2-cdn.studyratna.cc/#batch/6956255a968e8d4b23447c30?type=new','_blank')">
+        Let's Study <span>→</span>
+      </button>
+    </div>
+  </div>
+</article>
+ 
+<!-- ARJUNA JEE 2027 -->
+<article class="project-card">
+  <div class="project-banner">
+    <img src="project47.jpg" alt="ARJUNA JEE CLASS 11TH">
+  </div>
+
+  <div class="project-content">
+    <div class="project-tags">
+      <span class="project-tag">Class 11th</span>
+      <span class="project-tag alt">CBSE</span>
+    </div>
+
+    <h2 class="project-title">ARJUNA JEE Class 11th</h2>
+
+    <div class="project-meta">
+      <div class="project-date">
+        📚 Class 11th
+      </div>
+
+      <button class="study-btn"
+        onclick="window.open('https://s2-cdn.studyratna.cc/#batch/698ad3519549b300a5e1cc6a?type=new','_blank')">
+        Let's Study <span>→</span>
+      </button>
+    </div>
+  </div>
+</article>
+ 
+<!-- ARJUNA NEET -->
+<article class="project-card">
+  <div class="project-banner">
+    <img src="arjunaneet.jpg" alt="ARJUNA NEET">
+  </div>
+
+  <div class="project-content">
+    <div class="project-tags">
+      <span class="project-tag">Class 11th</span>
+      <span class="project-tag alt">CBSE</span>
+    </div>
+
+    <h2 class="project-title">Arjuna NEET Class 11th</h2>
+
+    <div class="project-meta">
+      <div class="project-date">
+        📚 Class 11th
+      </div>
+
+      <button class="study-btn"
+        onclick="window.open('https://s2-cdn.studyratna.cc/#batch/69897f0ad7c19b7b2f7cc35f?type=new','_blank')">
+        Let's Study <span>→</span>
+      </button>
+    </div>
+  </div>
+</article>
+ 
+<!-- LAKSHYA JEE 2027 -->
+<article class="project-card">
+  <div class="project-banner">
+    <img src="lakshya-jee-2027.jpg" alt="Lakshya JEE 2027">
+  </div>
+
+  <div class="project-content">
+    <div class="project-tags">
+      <span class="project-tag">JEE</span>
+      <span class="project-tag alt">2027</span>
+    </div>
+
+    <h2 class="project-title">Lakshya JEE 2027</h2>
+
+    <div class="project-meta">
+      <div class="project-date">
+        📚 JEE Preparation
+      </div>
+
+      <button class="study-btn"
+        onclick="window.open('https://s2-cdn.studyratna.cc/#batch/6779345c20fa0756e4a7fd08?type=new','_blank')">
+        Let's Study <span>→</span>
+      </button>
+    </div>
+  </div>
+</article>
+ 
+</main>
+</div>
+
+<!-- Project 45 server selection popup -->
+<div class="server-overlay" id="serverPopup" onclick="if(event.target===this)closeServerPopup()" role="dialog" aria-modal="true" aria-labelledby="serverPopupTitle">
+  <div class="server-dialog">
+    <h2 id="serverPopupTitle">Choose Your Server</h2>
+    <p>Project 45 · Select an available server</p>
+    <button class="server-option" onclick="openProjectServer(1)">
+      <span class="server-symbol">↗</span>
+      <span><strong>Server 1</strong><small>Primary server</small></span>
+      <span class="server-status">● Available</span>
+    </button>
+    <button class="server-option" onclick="openProjectServer(2)">
+      <span class="server-symbol">↗</span>
+      <span><strong>Server 2</strong><small>Alternative server</small></span>
+      <span class="server-status">● Available</span>
+    </button>
+    <button class="server-cancel" onclick="closeServerPopup()">Cancel</button>
+  </div>
+</div>
+
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting)entry.target.classList.add("visible");
+ });
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+function showPW(){
+ document.getElementById("home").classList.remove("active");
+ document.getElementById("pwPage").classList.add("active");
+ history.pushState({page:"pw"},"","#physics-wallah");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function goHome(){
+ document.getElementById("pwPage").classList.remove("active");
+ document.getElementById("home").classList.add("active");
+ history.pushState({page:"home"},"","#home");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+window.addEventListener("popstate",()=>{
+ if(location.hash==="#physics-wallah"){
+  document.getElementById("home").classList.remove("active");
+  document.getElementById("pwPage").classList.add("active");
+ }else{
+  document.getElementById("pwPage").classList.remove("active");
+  document.getElementById("home").classList.add("active");
+ }
+ window.scrollTo(0,0);
+});
+function openSite(url){window.open(url,"_blank")}
+function openServerPopup(event){
+ if(event) event.stopPropagation();
+ document.getElementById("serverPopup").classList.add("show");
+}
+function closeServerPopup(){
+ document.getElementById("serverPopup").classList.remove("show");
+}
+function openProjectServer(server){
+ const links={
+  1:"https://stream.aryavidya.cc/#/batch/6b0164724ccb8d05f6644d1d?tab=subjects",
+  2:"https://s2-cdn.studyratna.cc/#batch/6b0164724ccb8d05f6644d1d?type=new"
+ };
+ const url=links[server];
+ if(url){
+  const newWindow=window.open(url,"_blank","noopener");
+  if(!newWindow) window.location.href=url;
+  closeServerPopup();
+ }
+}
+function toggleFavorite(btn,event){event.stopPropagation();btn.classList.toggle("active");btn.textContent=btn.classList.contains("active")?"♥":"♡"}
+</script>
+ 
+<!-- STUDY KARO TELEGRAM POPUP -->
+<style>
+#tgPopup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 20px;
+}
+
+.tg-card {
+  width: 100%;
+  max-width: 340px;
+  background: linear-gradient(145deg,#ffffff,#eef3ff);
+  border-radius: 24px;
+  padding: 28px 22px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 15px 50px rgba(0,0,0,.25);
+  animation: tgShow .35s ease;
+}
+
+@keyframes tgShow {
+  from {opacity:0; transform:scale(.85)}
+  to {opacity:1; transform:scale(1)}
+}
+
+.tg-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: none;
+  background: #e8e8ee;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.tg-icon {
+  width: 68px;
+  height: 68px;
+  margin: 5px auto 15px;
+  background: #229ED9;
+  color: white;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+}
+
+.tg-card h2 {
+  color: #172b4d;
+  font-size: 23px;
+  margin: 8px 0;
+}
+
+.tg-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.tg-join {
+  display: block;
+  background: linear-gradient(100deg,#229ED9,#1675c1);
+  color: white;
+  padding: 15px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.tg-later {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  margin-top: 17px;
+  font-size: 13px;
+  cursor: pointer;
+}
+ .tg-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tg-buttons .tg-join {
+    display: block;
+    margin: 0;
+}
+ /* Instagram Button */
+.tg-buttons .tg-join:last-child {
+    background: linear-gradient(
+        90deg,
+        #f58529,
+        #dd2a7b,
+        #8134af
+    );
+    color: white;
+}
+
+/* Telegram Button */
+.tg-buttons .tg-join:first-child {
+    background: #229ED9;
+    color: white;
+}
+ 
+</style>
+
+<div id="tgPopup">
+  <div class="tg-card">
+
+    <button class="tg-close" onclick="closeTgPopup()">×</button>
+
+    <div class="tg-icon">✈</div>
+
+    <h2>Join Study Karo!</h2>
+
+    <p>
+      Join our Telegram community for study materials,
+      important updates, notes and exam preparation.
+    </p>
+
+    <div class="tg-buttons">
+
+    <a class="tg-join"
+       href="https://t.me/studykrobindass"
+       target="_blank"
+       rel="noopener">
+       ✈ Join Telegram Channel
+    </a>
+
+    <a class="tg-join"
+       href="https://www.instagram.com/stranger__gaurav"
+       target="_blank"
+       rel="noopener">
+       Follow on Instagram
+    </a>
+
+</div>
+
+<button class="tg-later" onclick="closeTgPopup()">
+    Maybe Later
+</button>
+   
+  </div>
+</div>
+
+<script>
+(function() {
+  if (!sessionStorage.getItem("tgPopupClosed")) {
+    setTimeout(function() {
+      document.getElementById("tgPopup").style.display = "flex";
+    }, 1200);
+  }
+})();
+
+function closeTgPopup() {
+  document.getElementById("tgPopup").style.display = "none";
+  sessionStorage.setItem("tgPopupClosed", "yes");
+}
+</script>
+ 
+
+
+<!-- STUDY KARO: GOLDEN / CREAM ANIMATED INFORMATION FOOTER -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Great+Vibes&display=swap');
+.info-footer{margin-top:42px;padding:42px 17px 25px;color:#302819;background:radial-gradient(ellipse at 12% 8%,#fff9e9 0%,transparent 38%),radial-gradient(ellipse at 90% 82%,#f3dfad 0%,transparent 34%),linear-gradient(145deg,#f8f4e9 0%,#f4edda 48%,#efe2c2 100%);border-top:1px solid #e8d9b5;position:relative;overflow:hidden;font-family:'DM Sans','Segoe UI',sans-serif}
+.info-footer:before,.info-footer:after{content:"";position:absolute;border:1px solid #c99b3b26;border-radius:50%;pointer-events:none}
+.info-footer:before{width:290px;height:290px;right:-130px;top:-145px;box-shadow:0 0 0 24px #c99b3b0b,0 0 0 52px #c99b3b08}
+.info-footer:after{width:210px;height:210px;left:-120px;bottom:90px;box-shadow:0 0 0 22px #c99b3b0a}
+.info-inner{max-width:880px;margin:auto;position:relative;z-index:1}
+.info-top{text-align:center;padding:9px 8px 30px;border-bottom:1px solid #d9c89f}
+.info-kicker{font-size:10px;letter-spacing:3px;color:#a97817;font-weight:800;opacity:0;animation:infoFade .9s ease .15s forwards}
+.info-top h2{font-size:clamp(24px,5vw,34px);line-height:1.25;letter-spacing:-.6px;margin:13px 0 12px;color:#292318;opacity:0;animation:infoFade .9s ease .4s forwards}
+.info-type-line{min-height:25px;color:#a67518;font-weight:700;font-size:clamp(12px,2.5vw,15px);letter-spacing:.2px;margin:0 auto 13px;max-width:660px}
+.info-type-line:after{content:"";display:inline-block;height:1.05em;border-right:2px solid #b9841f;margin-left:3px;vertical-align:-2px;animation:infoBlink .75s steps(1) infinite}
+.info-top p{max-width:650px;margin:0 auto;color:#6e624d;font-size:13px;line-height:1.9;opacity:0;animation:infoFade .9s ease .7s forwards}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;padding:27px 0}
+.info-block{padding:21px 19px;border:1px solid #e4d5b5;border-radius:19px;background:linear-gradient(145deg,#fffdf7eF,#fff9e9d9);box-shadow:0 7px 22px #82601a0c;opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease}
+.info-block.info-visible{opacity:1;transform:translateY(0)}
+.info-block h3{font-size:15px;color:#3a2e19;margin:0 0 7px;letter-spacing:.1px}
+.info-block .info-subline{font-size:11px;line-height:1.7;color:#a57519;font-weight:700;min-height:19px;margin-bottom:10px}
+.info-block p,.info-block li{font-size:12px;line-height:1.9;color:#6e624d}
+.info-block ul{padding-left:17px;margin:0}
+.info-pill{display:inline-block;margin:10px 5px 0 0;padding:7px 10px;border:1px solid #e5d4a9;background:#f8efd9;border-radius:30px;color:#87621d;font-size:10px;font-weight:600}
+.info-disclaimer{padding:20px 20px;background:linear-gradient(135deg,#fff9e9,#f5e9cb);border:1px solid #e3d0a5;border-left:4px solid #c7952e;border-radius:17px;box-shadow:0 7px 22px #82601a0c;opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.info-disclaimer.info-visible{opacity:1;transform:translateY(0)}
+.info-disclaimer h3{color:#59431c;font-size:15px;margin-bottom:7px}
+.info-disclaimer .info-subline{font-size:11px;color:#a57519;font-weight:700;margin-bottom:10px;min-height:18px}
+.info-disclaimer p{font-size:11px;line-height:1.95;color:#6e624d}
+.info-credit{text-align:center;padding-top:27px;margin-top:26px;border-top:1px solid #d9c89f}
+.info-credit small{display:block;color:#9a762e;font-size:9px;letter-spacing:3px;margin-bottom:8px;opacity:0;animation:infoFade .8s ease .2s forwards}
+.info-credit strong{display:block;font-family:'Great Vibes','Brush Script MT',cursive;font-size:clamp(43px,9vw,62px);font-weight:400;letter-spacing:.5px;color:#a87516;text-shadow:0 3px 12px #b98b301f;opacity:0;animation:infoSignature .95s ease .45s forwards}
+.info-credit p{font-size:10px;color:#887653;margin-top:8px;line-height:1.8}
+.info-credit .info-motto{color:#a67518;font-weight:700;letter-spacing:.3px}
+@keyframes infoFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes infoSignature{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes infoBlink{50%{opacity:0}}
+@media(max-width:560px){.info-footer{padding:34px 14px 22px}.info-grid{grid-template-columns:1fr;gap:13px;padding:22px 0}.info-block{padding:19px 17px}.info-top h2{font-size:25px}.info-disclaimer{padding:17px}}
+@media(prefers-reduced-motion:reduce){.info-footer *{animation:none!important;transition:none!important}.info-kicker,.info-top h2,.info-top p,.info-credit small,.info-credit strong{opacity:1;transform:none}.info-block,.info-disclaimer{opacity:1;transform:none}.info-type-line:after{animation:none}}
+</style>
+
+<footer class="info-footer">
+  <div class="info-inner">
+    <div class="info-top">
+      <div class="info-kicker">LEARN&nbsp; • &nbsp;GROW&nbsp; • &nbsp;ACHIEVE</div>
+      <h2>Learning Should Be Accessible to Everyone.</h2>
+      <div class="info-type-line" data-type="A simple space to discover more learning opportunities."></div>
+      <p>STUDY KARO is a student-focused learning hub created to make discovering educational platforms and study resources easier. Our aim is to encourage learning, support students and bring useful educational links together in one place.</p>
+    </div>
+
+    <div class="info-grid">
+      <section class="info-block">
+        <h3>📚 Our Vision</h3>
+        <div class="info-subline" data-type="Knowledge should have no boundaries."></div>
+        <p>We believe that access to learning opportunities should be simple. STUDY KARO brings together links to educational platforms so learners can explore available classes, lessons and study materials conveniently.</p>
+      </section>
+      <section class="info-block">
+        <h3>✨ What We Stand For</h3>
+        <div class="info-subline" data-type="A cleaner, learner-first experience."></div>
+        <ul>
+          <li>Learning resources made easier to discover.</li>
+          <li>A simple and student-friendly experience.</li>
+          <li>No paid membership required to browse this website.</li>
+          <li>No advertisements intentionally placed by STUDY KARO on this portal.</li>
+          <li>Encouraging self-learning and educational growth.</li>
+        </ul>
+      </section>
+      <section class="info-block">
+        <h3>🎯 Made for Learners</h3>
+        <div class="info-subline" data-type="Explore. Practice. Improve. Repeat."></div>
+        <p>Whether you are revising a topic, exploring a new subject or looking for a learning platform, this hub is designed to help you find relevant destinations without unnecessary complexity.</p>
+        <span class="info-pill">Student Friendly</span><span class="info-pill">Easy Navigation</span><span class="info-pill">Learning Focused</span>
+      </section>
+      <section class="info-block">
+        <h3>🌱 Our Promise</h3>
+        <div class="info-subline" data-type="Simple today. Better with every update."></div>
+        <p>We aim to keep the website clean, simple and useful. We may update links or listings from time to time, but access, features and availability on external platforms are controlled by their respective owners.</p>
+      </section>
+    </div>
+
+    <section class="info-disclaimer">
+      <h3>⚠️ Disclaimer — Educational Purpose Only</h3>
+      <div class="info-subline" data-type="Please read before using third-party links."></div>
+      <p>This website is created and provided for educational and informational purposes only. STUDY KARO is an independent learning-link directory and is not affiliated with, officially connected to, endorsed by, or sponsored by Physics Wallah (PW), or any other third-party platform mentioned on this website, unless explicitly stated. All third-party names, logos, trademarks and content belong to their respective owners. Links may lead to external websites or services; we do not control their content, policies, advertisements, availability or terms of use. Please use external platforms in accordance with their own rules and applicable laws. If you are a rights holder and have a concern about any listing, please contact the website owner for review.</p>
+    </section>
+
+    <div class="info-credit">
+      <small>CRAFTED WITH PURPOSE</small>
+      <strong>Designed By Gourav</strong>
+      <p class="info-motto">Keep learning. Keep growing. Make every day count.</p>
+      <p>© 2026 STUDY KARO. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  const footer=document.querySelector('.info-footer');
+  if(!footer) return;
+  const animatedItems=footer.querySelectorAll('.info-block,.info-disclaimer');
+  const typeItems=footer.querySelectorAll('.info-type-line[data-type],.info-subline[data-type]');
+  const top=footer.querySelector('.info-top');
+  const credit=footer.querySelector('.info-credit');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeText(el){
+    if(!el || el.dataset.typed==='yes') return;
+    el.dataset.typed='yes';
+    const full=el.getAttribute('data-type')||'';
+    if(reduced){el.textContent=full;return;}
+    el.textContent='';
+    let i=0;
+    const speed=30;
+    function tick(){
+      if(i<full.length){el.textContent+=full.charAt(i++);window.setTimeout(tick,speed);}
+    }
+    tick();
+  }
+  function revealTop(){
+    if(!top || top.classList.contains('info-top-visible')) return;
+    top.classList.add('info-top-visible');
+    typeText(top.querySelector('.info-type-line[data-type]'));
+  }
+  function revealItem(item){
+    item.classList.add('info-visible');
+    typeText(item.querySelector('[data-type]'));
+  }
+  function revealCredit(){if(credit) credit.classList.add('info-credit-visible');}
+
+  if(reduced || !('IntersectionObserver' in window)){
+    revealTop(); animatedItems.forEach(revealItem); revealCredit();
+    typeItems.forEach(typeText);
+    return;
+  }
+  const options={threshold:0.18,rootMargin:'0px 0px -8% 0px'};
+  const topObserver=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting)){revealTop();topObserver.disconnect();}
+  },options);
+  if(top) topObserver.observe(top);
+
+  const itemObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){revealItem(entry.target);itemObserver.unobserve(entry.target);}
+    });
+  },options);
+  animatedItems.forEach((item,index)=>{
+    item.style.transitionDelay=(index%2?'90ms':'0ms');
+    itemObserver.observe(item);
+  });
+  const creditObserver=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting)){revealCredit();creditObserver.disconnect();}
+  },{threshold:0.25});
+  if(credit) creditObserver.observe(credit);
+})();
+</script>
+<!-- END STUDY KARO GOLDEN INFORMATION FOOTER -->
+
+<script>
+(function(){
+ const el=document.querySelector('.home-type-line .typing-text');
+ if(!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const phrase=el.parentElement.getAttribute('data-type')||el.textContent;
+ el.textContent='';let i=0;
+ const type=()=>{if(i<phrase.length){el.textContent+=phrase.charAt(i++);window.setTimeout(type,48);}};
+ window.setTimeout(type,650);
+})();
+</script>
+
+
+<style id="footer-scroll-glass-refinement">
+/* Footer only animates when the visitor scrolls it into view. */
+.info-top .info-kicker,.info-top h2,.info-top p,
+.info-credit small,.info-credit strong{opacity:0;animation:none;transform:translateY(14px);filter:blur(3px);transition:opacity .8s ease,transform .8s ease,filter .8s ease}
+.info-top.info-top-visible .info-kicker{opacity:1;transform:none;filter:none;transition-delay:.05s}
+.info-top.info-top-visible h2{opacity:1;transform:none;filter:none;transition-delay:.18s}
+.info-top.info-top-visible p{opacity:1;transform:none;filter:none;transition-delay:.32s}
+.info-credit.info-credit-visible small,.info-credit.info-credit-visible strong{opacity:1;transform:none;filter:none}
+.info-credit.info-credit-visible small{transition-delay:.08s}
+.info-credit.info-credit-visible strong{transition-delay:.22s}
+.info-top{position:relative;isolation:isolate;padding:27px 18px 30px;margin:0 0 4px;border:1px solid #e9c8bd;border-radius:24px;background:linear-gradient(135deg,rgba(255,239,218,.66),rgba(250,220,222,.55) 52%,rgba(255,247,225,.62));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 34px rgba(143,101,75,.09),inset 0 1px 0 rgba(255,255,255,.75)}
+.info-top:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.48);border-radius:18px;pointer-events:none;z-index:-1}
+.info-kicker{color:#a56f57}
+.info-top h2{color:#43352f}
+.info-type-line{color:#a66b57}
+.info-type-line:after{border-color:#bd8068}
+.info-top p{color:#75645d}
+.info-grid{gap:16px;padding-top:24px}
+.info-block{background:linear-gradient(145deg,#f1f3f7 0%,#e9edf4 55%,#f4edf0 100%);border-color:#dce1eb;box-shadow:0 9px 24px rgba(64,77,102,.075),inset 0 1px 0 rgba(255,255,255,.85)}
+.info-block h3{color:#39465b}
+.info-block .info-subline{color:#a27655}
+.info-block p,.info-block li{color:#657083}
+.info-pill{background:#f8f0e9;border-color:#ead9cb;color:#8c6954}
+.info-disclaimer{background:linear-gradient(135deg,#f7f0eb,#f0eaf0 58%,#f7f2e8);border-color:#e7d8d1;border-left-color:#c28b70;box-shadow:0 9px 24px rgba(93,73,78,.07)}
+.info-disclaimer h3{color:#57413d}
+.info-disclaimer .info-subline{color:#a27655}
+.info-disclaimer p{color:#716663}
+.info-credit{border-color:#e2d5ca}
+.info-credit small{color:#9a765e}
+.info-credit strong{color:#a87958;text-shadow:0 3px 14px rgba(185,139,112,.2)}
+.info-credit p{color:#82766f}
+.info-credit .info-motto{color:#657b70}
+@media(max-width:560px){.info-top{padding:23px 15px 25px;border-radius:21px}.info-grid{gap:13px}.info-block{background:linear-gradient(145deg,#eef1f6,#f2edf0)}}
+@media(prefers-reduced-motion:reduce){.info-top .info-kicker,.info-top h2,.info-top p,.info-credit small,.info-credit strong{opacity:1;transform:none;filter:none;transition:none}}
+</style>
+
+
+<script id="batch-search-function">
+function searchBatches(value){
+  const query=(value||'').trim().toLocaleLowerCase();
+  const cards=document.querySelectorAll('#pwPage .project-card');
+  let visibleCount=0;
+  cards.forEach(card=>{
+    const matches=card.textContent.toLocaleLowerCase().includes(query);
+    card.style.display=matches?'':'none';
+    if(matches) visibleCount++;
+  });
+  const empty=document.getElementById('batchSearchEmpty');
+  if(empty) empty.style.display=visibleCount===0?'block':'none';
+}
+</script>
+
+
+<style id="pwa-install-styles">
+#pwaInstallButton{
+  display:none;position:fixed;right:16px;bottom:18px;z-index:99990;
+  border:0;border-radius:999px;padding:13px 18px;
+  color:#fff;background:linear-gradient(120deg,#173d33,#2d6652);
+  box-shadow:0 8px 24px #173d3340;font-weight:700;font-size:13px;
+  cursor:pointer
+}
+#pwaInstallButton.show{display:block}
+</style>
+<button id="pwaInstallButton" type="button">⬇ Install Study Karo</button>
+<script id="study-karo-pwa">
+(function(){
+  const installBtn=document.getElementById('pwaInstallButton');
+  let installPrompt=null;
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./service-worker.js').catch(function(err){
+        console.warn('PWA service worker registration failed:', err);
+      });
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', function(event){
+    event.preventDefault();
+    installPrompt=event;
+    installBtn.classList.add('show');
+  });
+
+  installBtn.addEventListener('click', async function(){
+    if(!installPrompt){
+      alert('Install option browser menu me bhi mil sakta hai: Chrome ⋮ > Add to Home screen / Install app.');
+      return;
+    }
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt=null;
+    installBtn.classList.remove('show');
+  });
+
+  window.addEventListener('appinstalled', function(){
+    installBtn.classList.remove('show');
+    installPrompt=null;
+  });
+})();
+</script>
+
+</body>
+</html>
